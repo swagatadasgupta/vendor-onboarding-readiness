@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+.local_submission/
+*.[mM][dD]
+!/README.md
+/.vscode/settings.json

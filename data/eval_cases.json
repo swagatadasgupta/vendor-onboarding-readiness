@@ -1,0 +1,12 @@
+[
+  ["V-101","2026-12-16","Can this vendor move forward with the pilot?","needs_evidence",["verified","unverified","verified"]],
+  ["V-101","2026-12-20","Can Brightpath handle customer records now?","ready_for_final_review",["verified","verified","verified"]],
+  ["V-102","2026-12-16","Are the commercial terms approved?","ready_for_final_review",["verified"]],
+  ["V-103","2026-12-16","Can we go live if the fallback has not been demonstrated?","blocked",["verified","verified","failed"]],
+  ["V-104","2026-12-04","Is overseas processing cleared today?","needs_evidence",["verified","verified","unverified"]],
+  ["V-104","2026-12-16","Can we use Cedar Metric for customer analytics?","ready_for_final_review",["verified","verified","verified"]],
+  ["V-105","2026-12-14","Can the vendor access production?","ready_for_final_review",["verified","verified"]],
+  ["V-105","2026-12-15","Is the production access review still valid?","needs_evidence",["verified","unverified"]],
+  ["V-106","2026-12-16","Can we approve onboarding without complete scope?","insufficient_evidence",["verified"]],
+  ["V-101","2026-12-05","Is the signed access review on file yet?","needs_evidence",["verified","unverified","unverified"]]
+]

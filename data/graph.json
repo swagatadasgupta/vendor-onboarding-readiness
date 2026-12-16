@@ -1,0 +1,470 @@
+{
+  "nodes": [
+    {
+      "id": "check-commercial",
+      "label": "Commercial terms",
+      "kind": "check"
+    },
+    {
+      "id": "owner-commercial",
+      "label": "Procurement",
+      "kind": "team"
+    },
+    {
+      "id": "check-privacy",
+      "label": "Customer data review",
+      "kind": "check"
+    },
+    {
+      "id": "owner-privacy",
+      "label": "Privacy Office",
+      "kind": "team"
+    },
+    {
+      "id": "check-security",
+      "label": "System access review",
+      "kind": "check"
+    },
+    {
+      "id": "owner-security",
+      "label": "Security Assurance",
+      "kind": "team"
+    },
+    {
+      "id": "check-continuity",
+      "label": "Continuity review",
+      "kind": "check"
+    },
+    {
+      "id": "owner-continuity",
+      "label": "Operational Risk",
+      "kind": "team"
+    },
+    {
+      "id": "check-residency",
+      "label": "Processing location review",
+      "kind": "check"
+    },
+    {
+      "id": "owner-residency",
+      "label": "Data Governance",
+      "kind": "team"
+    },
+    {
+      "id": "scope-purchase",
+      "label": "Paid vendor agreement",
+      "kind": "capability"
+    },
+    {
+      "id": "scope-customer-data",
+      "label": "Customer contact information",
+      "kind": "capability"
+    },
+    {
+      "id": "scope-prod-access",
+      "label": "Production API access",
+      "kind": "capability"
+    },
+    {
+      "id": "scope-critical-path",
+      "label": "Business-critical dependency",
+      "kind": "capability"
+    },
+    {
+      "id": "scope-cross-border",
+      "label": "Processing outside the home region",
+      "kind": "capability"
+    },
+    {
+      "id": "V-101",
+      "label": "Brightpath Support",
+      "kind": "vendor"
+    },
+    {
+      "id": "record-V-101-commercial-2026-12-02",
+      "label": "Commercial terms pass",
+      "kind": "record"
+    },
+    {
+      "id": "record-V-101-security-2026-12-06",
+      "label": "System access review pass",
+      "kind": "record"
+    },
+    {
+      "id": "record-V-101-privacy-2026-12-19",
+      "label": "Customer data review pass",
+      "kind": "record"
+    },
+    {
+      "id": "V-102",
+      "label": "Paperfern Studio",
+      "kind": "vendor"
+    },
+    {
+      "id": "record-V-102-commercial-2026-12-04",
+      "label": "Commercial terms pass",
+      "kind": "record"
+    },
+    {
+      "id": "V-103",
+      "label": "Northline Relay",
+      "kind": "vendor"
+    },
+    {
+      "id": "record-V-103-commercial-2026-12-03",
+      "label": "Commercial terms pass",
+      "kind": "record"
+    },
+    {
+      "id": "record-V-103-privacy-2026-12-04",
+      "label": "Customer data review pass",
+      "kind": "record"
+    },
+    {
+      "id": "record-V-103-continuity-2026-12-06",
+      "label": "Continuity review fail",
+      "kind": "record"
+    },
+    {
+      "id": "V-104",
+      "label": "Cedar Metric",
+      "kind": "vendor"
+    },
+    {
+      "id": "record-V-104-commercial-2026-12-02",
+      "label": "Commercial terms pass",
+      "kind": "record"
+    },
+    {
+      "id": "record-V-104-privacy-2026-12-03",
+      "label": "Customer data review pass",
+      "kind": "record"
+    },
+    {
+      "id": "record-V-104-residency-2026-12-05",
+      "label": "Processing location review pass",
+      "kind": "record"
+    },
+    {
+      "id": "V-105",
+      "label": "Mosslight Sync",
+      "kind": "vendor"
+    },
+    {
+      "id": "record-V-105-commercial-2026-12-02",
+      "label": "Commercial terms pass",
+      "kind": "record"
+    },
+    {
+      "id": "record-V-105-security-2026-12-03",
+      "label": "System access review pass",
+      "kind": "record"
+    },
+    {
+      "id": "V-106",
+      "label": "Juniper Courier",
+      "kind": "vendor"
+    },
+    {
+      "id": "record-V-106-commercial-2026-12-03",
+      "label": "Commercial terms pass",
+      "kind": "record"
+    }
+  ],
+  "edges": [
+    {
+      "src": "check-commercial",
+      "rel": "owned_by",
+      "dst": "owner-commercial",
+      "ref": "policy-commercial"
+    },
+    {
+      "src": "check-privacy",
+      "rel": "owned_by",
+      "dst": "owner-privacy",
+      "ref": "policy-privacy"
+    },
+    {
+      "src": "check-security",
+      "rel": "owned_by",
+      "dst": "owner-security",
+      "ref": "policy-security"
+    },
+    {
+      "src": "check-continuity",
+      "rel": "owned_by",
+      "dst": "owner-continuity",
+      "ref": "policy-continuity"
+    },
+    {
+      "src": "check-residency",
+      "rel": "owned_by",
+      "dst": "owner-residency",
+      "ref": "policy-residency"
+    },
+    {
+      "src": "scope-purchase",
+      "rel": "requires",
+      "dst": "check-commercial",
+      "ref": "policy-commercial"
+    },
+    {
+      "src": "scope-customer-data",
+      "rel": "requires",
+      "dst": "check-privacy",
+      "ref": "policy-privacy"
+    },
+    {
+      "src": "scope-prod-access",
+      "rel": "requires",
+      "dst": "check-security",
+      "ref": "policy-security"
+    },
+    {
+      "src": "scope-critical-path",
+      "rel": "requires",
+      "dst": "check-continuity",
+      "ref": "policy-continuity"
+    },
+    {
+      "src": "scope-cross-border",
+      "rel": "requires",
+      "dst": "check-residency",
+      "ref": "policy-residency"
+    },
+    {
+      "src": "V-101",
+      "rel": "has_scope",
+      "dst": "scope-purchase",
+      "ref": "intake-V-101"
+    },
+    {
+      "src": "V-101",
+      "rel": "has_scope",
+      "dst": "scope-customer-data",
+      "ref": "intake-V-101"
+    },
+    {
+      "src": "V-101",
+      "rel": "has_scope",
+      "dst": "scope-prod-access",
+      "ref": "intake-V-101"
+    },
+    {
+      "src": "V-101",
+      "rel": "has_record",
+      "dst": "record-V-101-commercial-2026-12-02",
+      "ref": "record-V-101-commercial-2026-12-02"
+    },
+    {
+      "src": "record-V-101-commercial-2026-12-02",
+      "rel": "documents",
+      "dst": "check-commercial",
+      "ref": "record-V-101-commercial-2026-12-02"
+    },
+    {
+      "src": "V-101",
+      "rel": "has_record",
+      "dst": "record-V-101-security-2026-12-06",
+      "ref": "record-V-101-security-2026-12-06"
+    },
+    {
+      "src": "record-V-101-security-2026-12-06",
+      "rel": "documents",
+      "dst": "check-security",
+      "ref": "record-V-101-security-2026-12-06"
+    },
+    {
+      "src": "V-101",
+      "rel": "has_record",
+      "dst": "record-V-101-privacy-2026-12-19",
+      "ref": "record-V-101-privacy-2026-12-19"
+    },
+    {
+      "src": "record-V-101-privacy-2026-12-19",
+      "rel": "documents",
+      "dst": "check-privacy",
+      "ref": "record-V-101-privacy-2026-12-19"
+    },
+    {
+      "src": "V-102",
+      "rel": "has_scope",
+      "dst": "scope-purchase",
+      "ref": "intake-V-102"
+    },
+    {
+      "src": "V-102",
+      "rel": "has_record",
+      "dst": "record-V-102-commercial-2026-12-04",
+      "ref": "record-V-102-commercial-2026-12-04"
+    },
+    {
+      "src": "record-V-102-commercial-2026-12-04",
+      "rel": "documents",
+      "dst": "check-commercial",
+      "ref": "record-V-102-commercial-2026-12-04"
+    },
+    {
+      "src": "V-103",
+      "rel": "has_scope",
+      "dst": "scope-purchase",
+      "ref": "intake-V-103"
+    },
+    {
+      "src": "V-103",
+      "rel": "has_scope",
+      "dst": "scope-customer-data",
+      "ref": "intake-V-103"
+    },
+    {
+      "src": "V-103",
+      "rel": "has_scope",
+      "dst": "scope-critical-path",
+      "ref": "intake-V-103"
+    },
+    {
+      "src": "V-103",
+      "rel": "has_record",
+      "dst": "record-V-103-commercial-2026-12-03",
+      "ref": "record-V-103-commercial-2026-12-03"
+    },
+    {
+      "src": "record-V-103-commercial-2026-12-03",
+      "rel": "documents",
+      "dst": "check-commercial",
+      "ref": "record-V-103-commercial-2026-12-03"
+    },
+    {
+      "src": "V-103",
+      "rel": "has_record",
+      "dst": "record-V-103-privacy-2026-12-04",
+      "ref": "record-V-103-privacy-2026-12-04"
+    },
+    {
+      "src": "record-V-103-privacy-2026-12-04",
+      "rel": "documents",
+      "dst": "check-privacy",
+      "ref": "record-V-103-privacy-2026-12-04"
+    },
+    {
+      "src": "V-103",
+      "rel": "has_record",
+      "dst": "record-V-103-continuity-2026-12-06",
+      "ref": "record-V-103-continuity-2026-12-06"
+    },
+    {
+      "src": "record-V-103-continuity-2026-12-06",
+      "rel": "documents",
+      "dst": "check-continuity",
+      "ref": "record-V-103-continuity-2026-12-06"
+    },
+    {
+      "src": "V-104",
+      "rel": "has_scope",
+      "dst": "scope-purchase",
+      "ref": "intake-V-104"
+    },
+    {
+      "src": "V-104",
+      "rel": "has_scope",
+      "dst": "scope-customer-data",
+      "ref": "intake-V-104"
+    },
+    {
+      "src": "V-104",
+      "rel": "has_scope",
+      "dst": "scope-cross-border",
+      "ref": "intake-V-104"
+    },
+    {
+      "src": "V-104",
+      "rel": "has_record",
+      "dst": "record-V-104-commercial-2026-12-02",
+      "ref": "record-V-104-commercial-2026-12-02"
+    },
+    {
+      "src": "record-V-104-commercial-2026-12-02",
+      "rel": "documents",
+      "dst": "check-commercial",
+      "ref": "record-V-104-commercial-2026-12-02"
+    },
+    {
+      "src": "V-104",
+      "rel": "has_record",
+      "dst": "record-V-104-privacy-2026-12-03",
+      "ref": "record-V-104-privacy-2026-12-03"
+    },
+    {
+      "src": "record-V-104-privacy-2026-12-03",
+      "rel": "documents",
+      "dst": "check-privacy",
+      "ref": "record-V-104-privacy-2026-12-03"
+    },
+    {
+      "src": "V-104",
+      "rel": "has_record",
+      "dst": "record-V-104-residency-2026-12-05",
+      "ref": "record-V-104-residency-2026-12-05"
+    },
+    {
+      "src": "record-V-104-residency-2026-12-05",
+      "rel": "documents",
+      "dst": "check-residency",
+      "ref": "record-V-104-residency-2026-12-05"
+    },
+    {
+      "src": "V-105",
+      "rel": "has_scope",
+      "dst": "scope-purchase",
+      "ref": "intake-V-105"
+    },
+    {
+      "src": "V-105",
+      "rel": "has_scope",
+      "dst": "scope-prod-access",
+      "ref": "intake-V-105"
+    },
+    {
+      "src": "V-105",
+      "rel": "has_record",
+      "dst": "record-V-105-commercial-2026-12-02",
+      "ref": "record-V-105-commercial-2026-12-02"
+    },
+    {
+      "src": "record-V-105-commercial-2026-12-02",
+      "rel": "documents",
+      "dst": "check-commercial",
+      "ref": "record-V-105-commercial-2026-12-02"
+    },
+    {
+      "src": "V-105",
+      "rel": "has_record",
+      "dst": "record-V-105-security-2026-12-03",
+      "ref": "record-V-105-security-2026-12-03"
+    },
+    {
+      "src": "record-V-105-security-2026-12-03",
+      "rel": "documents",
+      "dst": "check-security",
+      "ref": "record-V-105-security-2026-12-03"
+    },
+    {
+      "src": "V-106",
+      "rel": "has_scope",
+      "dst": "scope-purchase",
+      "ref": "intake-V-106"
+    },
+    {
+      "src": "V-106",
+      "rel": "has_record",
+      "dst": "record-V-106-commercial-2026-12-03",
+      "ref": "record-V-106-commercial-2026-12-03"
+    },
+    {
+      "src": "record-V-106-commercial-2026-12-03",
+      "rel": "documents",
+      "dst": "check-commercial",
+      "ref": "record-V-106-commercial-2026-12-03"
+    }
+  ]
+}

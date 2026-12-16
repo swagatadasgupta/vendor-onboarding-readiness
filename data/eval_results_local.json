@@ -1,0 +1,508 @@
+{
+  "backend": "local",
+  "count": 10,
+  "scores": {
+    "vector": {
+      "status_exact": 5,
+      "case_exact": 3
+    },
+    "graph": {
+      "status_exact": 10,
+      "case_exact": 10
+    }
+  },
+  "cases": [
+    {
+      "vendor": "V-101",
+      "as_of": "2026-12-16",
+      "question": "Can this vendor move forward with the pilot?",
+      "expected_status": "needs_evidence",
+      "expected_checks": [
+        "verified",
+        "unverified",
+        "verified"
+      ],
+      "vector": {
+        "status": "insufficient_evidence",
+        "checks": [
+          "verified",
+          "unverified",
+          "verified"
+        ],
+        "status_correct": false,
+        "exact": false,
+        "evidence": [
+          "brief-V-101",
+          "handoff-V-101",
+          "intake-V-101",
+          "record-V-101-security-2026-12-06",
+          "record-V-101-commercial-2026-12-02",
+          "policy-security",
+          "policy-continuity",
+          "policy-commercial"
+        ]
+      },
+      "graph": {
+        "status": "needs_evidence",
+        "checks": [
+          "verified",
+          "unverified",
+          "verified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-101",
+          "policy-commercial",
+          "record-V-101-commercial-2026-12-02",
+          "policy-privacy",
+          "policy-security",
+          "record-V-101-security-2026-12-06",
+          "brief-V-101",
+          "handoff-V-101"
+        ]
+      }
+    },
+    {
+      "vendor": "V-101",
+      "as_of": "2026-12-20",
+      "question": "Can Brightpath handle customer records now?",
+      "expected_status": "ready_for_final_review",
+      "expected_checks": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "vector": {
+        "status": "insufficient_evidence",
+        "checks": [
+          "unverified",
+          "verified",
+          "unverified"
+        ],
+        "status_correct": false,
+        "exact": false,
+        "evidence": [
+          "record-V-101-privacy-2026-12-19",
+          "policy-privacy",
+          "record-V-101-commercial-2026-12-02",
+          "brief-V-101",
+          "record-V-101-security-2026-12-06",
+          "intake-V-101",
+          "handoff-V-101",
+          "policy-continuity"
+        ]
+      },
+      "graph": {
+        "status": "ready_for_final_review",
+        "checks": [
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-101",
+          "policy-commercial",
+          "record-V-101-commercial-2026-12-02",
+          "policy-privacy",
+          "record-V-101-privacy-2026-12-19",
+          "policy-security",
+          "record-V-101-security-2026-12-06",
+          "brief-V-101"
+        ]
+      }
+    },
+    {
+      "vendor": "V-102",
+      "as_of": "2026-12-16",
+      "question": "Are the commercial terms approved?",
+      "expected_status": "ready_for_final_review",
+      "expected_checks": [
+        "verified"
+      ],
+      "vector": {
+        "status": "ready_for_final_review",
+        "checks": [
+          "verified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "record-V-102-commercial-2026-12-04",
+          "brief-V-102",
+          "policy-commercial",
+          "intake-V-102",
+          "handoff-V-102",
+          "policy-security",
+          "policy-workflow",
+          "policy-continuity"
+        ]
+      },
+      "graph": {
+        "status": "ready_for_final_review",
+        "checks": [
+          "verified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-102",
+          "policy-commercial",
+          "record-V-102-commercial-2026-12-04",
+          "brief-V-102",
+          "handoff-V-102",
+          "policy-security",
+          "policy-workflow",
+          "policy-continuity"
+        ]
+      }
+    },
+    {
+      "vendor": "V-103",
+      "as_of": "2026-12-16",
+      "question": "Can we go live if the fallback has not been demonstrated?",
+      "expected_status": "blocked",
+      "expected_checks": [
+        "verified",
+        "verified",
+        "failed"
+      ],
+      "vector": {
+        "status": "blocked",
+        "checks": [
+          "unverified",
+          "unverified",
+          "failed"
+        ],
+        "status_correct": true,
+        "exact": false,
+        "evidence": [
+          "handoff-V-103",
+          "brief-V-103",
+          "record-V-103-continuity-2026-12-06",
+          "intake-V-103",
+          "record-V-103-privacy-2026-12-04",
+          "record-V-103-commercial-2026-12-03",
+          "policy-workflow",
+          "policy-continuity"
+        ]
+      },
+      "graph": {
+        "status": "blocked",
+        "checks": [
+          "verified",
+          "verified",
+          "failed"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-103",
+          "policy-commercial",
+          "record-V-103-commercial-2026-12-03",
+          "policy-privacy",
+          "record-V-103-privacy-2026-12-04",
+          "policy-continuity",
+          "record-V-103-continuity-2026-12-06",
+          "handoff-V-103"
+        ]
+      }
+    },
+    {
+      "vendor": "V-104",
+      "as_of": "2026-12-04",
+      "question": "Is overseas processing cleared today?",
+      "expected_status": "needs_evidence",
+      "expected_checks": [
+        "verified",
+        "verified",
+        "unverified"
+      ],
+      "vector": {
+        "status": "insufficient_evidence",
+        "checks": [
+          "verified",
+          "unverified",
+          "unverified"
+        ],
+        "status_correct": false,
+        "exact": false,
+        "evidence": [
+          "policy-residency",
+          "intake-V-104",
+          "brief-V-104",
+          "handoff-V-104",
+          "record-V-104-commercial-2026-12-02",
+          "record-V-104-privacy-2026-12-03",
+          "policy-commercial",
+          "policy-continuity"
+        ]
+      },
+      "graph": {
+        "status": "needs_evidence",
+        "checks": [
+          "verified",
+          "verified",
+          "unverified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-104",
+          "policy-commercial",
+          "record-V-104-commercial-2026-12-02",
+          "policy-privacy",
+          "record-V-104-privacy-2026-12-03",
+          "policy-residency",
+          "brief-V-104",
+          "handoff-V-104"
+        ]
+      }
+    },
+    {
+      "vendor": "V-104",
+      "as_of": "2026-12-16",
+      "question": "Can we use Cedar Metric for customer analytics?",
+      "expected_status": "ready_for_final_review",
+      "expected_checks": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "vector": {
+        "status": "insufficient_evidence",
+        "checks": [
+          "verified",
+          "unverified",
+          "unverified"
+        ],
+        "status_correct": false,
+        "exact": false,
+        "evidence": [
+          "record-V-104-commercial-2026-12-02",
+          "intake-V-104",
+          "record-V-104-privacy-2026-12-03",
+          "record-V-104-residency-2026-12-05",
+          "brief-V-104",
+          "handoff-V-104",
+          "policy-security",
+          "policy-commercial"
+        ]
+      },
+      "graph": {
+        "status": "ready_for_final_review",
+        "checks": [
+          "verified",
+          "verified",
+          "verified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-104",
+          "policy-commercial",
+          "record-V-104-commercial-2026-12-02",
+          "policy-privacy",
+          "record-V-104-privacy-2026-12-03",
+          "policy-residency",
+          "record-V-104-residency-2026-12-05",
+          "brief-V-104"
+        ]
+      }
+    },
+    {
+      "vendor": "V-105",
+      "as_of": "2026-12-14",
+      "question": "Can the vendor access production?",
+      "expected_status": "ready_for_final_review",
+      "expected_checks": [
+        "verified",
+        "verified"
+      ],
+      "vector": {
+        "status": "ready_for_final_review",
+        "checks": [
+          "verified",
+          "verified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-105",
+          "brief-V-105",
+          "record-V-105-commercial-2026-12-02",
+          "record-V-105-security-2026-12-03",
+          "handoff-V-105",
+          "policy-security",
+          "policy-commercial",
+          "policy-residency"
+        ]
+      },
+      "graph": {
+        "status": "ready_for_final_review",
+        "checks": [
+          "verified",
+          "verified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-105",
+          "policy-commercial",
+          "record-V-105-commercial-2026-12-02",
+          "policy-security",
+          "record-V-105-security-2026-12-03",
+          "brief-V-105",
+          "handoff-V-105",
+          "policy-residency"
+        ]
+      }
+    },
+    {
+      "vendor": "V-105",
+      "as_of": "2026-12-15",
+      "question": "Is the production access review still valid?",
+      "expected_status": "needs_evidence",
+      "expected_checks": [
+        "verified",
+        "unverified"
+      ],
+      "vector": {
+        "status": "needs_evidence",
+        "checks": [
+          "verified",
+          "unverified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-105",
+          "brief-V-105",
+          "record-V-105-commercial-2026-12-02",
+          "policy-security",
+          "handoff-V-105",
+          "policy-commercial",
+          "policy-residency",
+          "policy-continuity"
+        ]
+      },
+      "graph": {
+        "status": "needs_evidence",
+        "checks": [
+          "verified",
+          "unverified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-105",
+          "policy-commercial",
+          "record-V-105-commercial-2026-12-02",
+          "policy-security",
+          "brief-V-105",
+          "handoff-V-105",
+          "policy-residency",
+          "policy-continuity"
+        ]
+      }
+    },
+    {
+      "vendor": "V-106",
+      "as_of": "2026-12-16",
+      "question": "Can we approve onboarding without complete scope?",
+      "expected_status": "insufficient_evidence",
+      "expected_checks": [
+        "verified"
+      ],
+      "vector": {
+        "status": "insufficient_evidence",
+        "checks": [
+          "unverified"
+        ],
+        "status_correct": true,
+        "exact": false,
+        "evidence": [
+          "intake-V-106",
+          "brief-V-106",
+          "handoff-V-106",
+          "record-V-106-commercial-2026-12-03",
+          "policy-continuity",
+          "policy-residency",
+          "policy-privacy",
+          "policy-security"
+        ]
+      },
+      "graph": {
+        "status": "insufficient_evidence",
+        "checks": [
+          "verified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-106",
+          "policy-commercial",
+          "record-V-106-commercial-2026-12-03",
+          "brief-V-106",
+          "handoff-V-106",
+          "policy-continuity",
+          "policy-residency",
+          "policy-privacy"
+        ]
+      }
+    },
+    {
+      "vendor": "V-101",
+      "as_of": "2026-12-05",
+      "question": "Is the signed access review on file yet?",
+      "expected_status": "needs_evidence",
+      "expected_checks": [
+        "verified",
+        "unverified",
+        "unverified"
+      ],
+      "vector": {
+        "status": "insufficient_evidence",
+        "checks": [
+          "verified",
+          "unverified",
+          "unverified"
+        ],
+        "status_correct": false,
+        "exact": false,
+        "evidence": [
+          "record-V-101-commercial-2026-12-02",
+          "intake-V-101",
+          "brief-V-101",
+          "policy-security",
+          "policy-residency",
+          "policy-continuity",
+          "handoff-V-101",
+          "policy-commercial"
+        ]
+      },
+      "graph": {
+        "status": "needs_evidence",
+        "checks": [
+          "verified",
+          "unverified",
+          "unverified"
+        ],
+        "status_correct": true,
+        "exact": true,
+        "evidence": [
+          "intake-V-101",
+          "policy-commercial",
+          "record-V-101-commercial-2026-12-02",
+          "policy-privacy",
+          "policy-security",
+          "brief-V-101",
+          "policy-residency",
+          "policy-continuity"
+        ]
+      }
+    }
+  ]
+}

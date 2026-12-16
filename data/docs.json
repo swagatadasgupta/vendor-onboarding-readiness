@@ -1,0 +1,298 @@
+[
+  {
+    "id": "policy-commercial",
+    "title": "Commercial terms policy",
+    "text": "Commercial terms is mandatory when the intake capability is in scope. Procurement owns this check. Obtain documented acceptance of the commercial terms. A signed, current record is required. This is fictional company policy.",
+    "case": null,
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "policy-privacy",
+    "title": "Customer data review policy",
+    "text": "Customer data review is mandatory when the intake capability is in scope. Privacy Office owns this check. Complete the privacy review for customer information and any subprocessors. A signed, current record is required. This is fictional company policy.",
+    "case": null,
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "policy-security",
+    "title": "System access review policy",
+    "text": "System access review is mandatory when the intake capability is in scope. Security Assurance owns this check. Verify requested access, access controls, and the evidence that Security signed off. A signed, current record is required. This is fictional company policy.",
+    "case": null,
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "policy-continuity",
+    "title": "Continuity review policy",
+    "text": "Continuity review is mandatory when the intake capability is in scope. Operational Risk owns this check. Review the fallback and recovery plan for a business-critical service. A signed, current record is required. This is fictional company policy.",
+    "case": null,
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "policy-residency",
+    "title": "Processing location review policy",
+    "text": "Processing location review is mandatory when the intake capability is in scope. Data Governance owns this check. Confirm the processing locations and any approved location exceptions. A signed, current record is required. This is fictional company policy.",
+    "case": null,
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "intake-V-101",
+    "title": "Brightpath Support intake",
+    "text": "Brightpath Support (V-101) proposes Ticket triage pilot. Intake scope: Paid vendor agreement, Customer contact information, Production API access. Scope is confirmed.",
+    "case": "V-101",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "record-V-101-commercial-2026-12-02",
+    "title": "Brightpath Support \u00b7 Commercial terms record",
+    "text": "Brightpath Support (V-101) Commercial terms passed and signed by the responsible reviewer on 2026-12-02. Owner: Procurement.",
+    "case": "V-101",
+    "start": "2026-12-02",
+    "end": null
+  },
+  {
+    "id": "record-V-101-security-2026-12-06",
+    "title": "Brightpath Support \u00b7 System access review record",
+    "text": "Brightpath Support (V-101) System access review passed and signed by the responsible reviewer on 2026-12-06. Owner: Security Assurance.",
+    "case": "V-101",
+    "start": "2026-12-06",
+    "end": null
+  },
+  {
+    "id": "record-V-101-privacy-2026-12-19",
+    "title": "Brightpath Support \u00b7 Customer data review record",
+    "text": "Brightpath Support (V-101) Customer data review passed and signed by the responsible reviewer on 2026-12-19. Owner: Privacy Office.",
+    "case": "V-101",
+    "start": "2026-12-19",
+    "end": null
+  },
+  {
+    "id": "brief-V-101",
+    "title": "Brightpath Support vendor overview",
+    "text": "Brightpath Support (V-101) onboarding readiness: commercial purchase and vendor setup overview. Sales calls this onboarding ready. This marketing note is not a signed review or approval.",
+    "case": "V-101",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "handoff-V-101",
+    "title": "Brightpath Support project handoff",
+    "text": "Brightpath Support (V-101) readiness meeting agenda: vendor onboarding, status, approval, checklist, go live and due dates. Business owner asks whether anything blocks this vendor from going live. This is a meeting agenda, not approval evidence.",
+    "case": "V-101",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "intake-V-102",
+    "title": "Paperfern Studio intake",
+    "text": "Paperfern Studio (V-102) proposes Print design services with no system or customer access. Intake scope: Paid vendor agreement. Scope is confirmed.",
+    "case": "V-102",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "record-V-102-commercial-2026-12-04",
+    "title": "Paperfern Studio \u00b7 Commercial terms record",
+    "text": "Paperfern Studio (V-102) Commercial terms passed and signed by the responsible reviewer on 2026-12-04. Owner: Procurement.",
+    "case": "V-102",
+    "start": "2026-12-04",
+    "end": null
+  },
+  {
+    "id": "brief-V-102",
+    "title": "Paperfern Studio vendor overview",
+    "text": "Paperfern Studio (V-102) onboarding readiness: commercial purchase and vendor setup overview. Sales calls this onboarding ready. This marketing note is not a signed review or approval.",
+    "case": "V-102",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "handoff-V-102",
+    "title": "Paperfern Studio project handoff",
+    "text": "Paperfern Studio (V-102) readiness meeting agenda: vendor onboarding, status, approval, checklist, go live and due dates. Business owner asks whether anything blocks this vendor from going live. This is a meeting agenda, not approval evidence.",
+    "case": "V-102",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "intake-V-103",
+    "title": "Northline Relay intake",
+    "text": "Northline Relay (V-103) proposes Primary customer notification routing. Intake scope: Paid vendor agreement, Customer contact information, Business-critical dependency. Scope is confirmed.",
+    "case": "V-103",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "record-V-103-commercial-2026-12-03",
+    "title": "Northline Relay \u00b7 Commercial terms record",
+    "text": "Northline Relay (V-103) Commercial terms passed and signed by the responsible reviewer on 2026-12-03. Owner: Procurement.",
+    "case": "V-103",
+    "start": "2026-12-03",
+    "end": null
+  },
+  {
+    "id": "record-V-103-privacy-2026-12-04",
+    "title": "Northline Relay \u00b7 Customer data review record",
+    "text": "Northline Relay (V-103) Customer data review passed and signed by the responsible reviewer on 2026-12-04. Owner: Privacy Office.",
+    "case": "V-103",
+    "start": "2026-12-04",
+    "end": null
+  },
+  {
+    "id": "record-V-103-continuity-2026-12-06",
+    "title": "Northline Relay \u00b7 Continuity review record",
+    "text": "Northline Relay (V-103) Continuity review failed: the vendor did not demonstrate that traffic can fail over on 2026-12-06. Owner: Operational Risk.",
+    "case": "V-103",
+    "start": "2026-12-06",
+    "end": null
+  },
+  {
+    "id": "brief-V-103",
+    "title": "Northline Relay vendor overview",
+    "text": "Northline Relay (V-103) onboarding readiness: commercial purchase and vendor setup overview. Sales calls this onboarding ready. This marketing note is not a signed review or approval.",
+    "case": "V-103",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "handoff-V-103",
+    "title": "Northline Relay project handoff",
+    "text": "Northline Relay (V-103) readiness meeting agenda: vendor onboarding, status, approval, checklist, go live and due dates. Business owner asks whether anything blocks this vendor from going live. This is a meeting agenda, not approval evidence.",
+    "case": "V-103",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "intake-V-104",
+    "title": "Cedar Metric intake",
+    "text": "Cedar Metric (V-104) proposes Customer analytics with processing in another region. Intake scope: Paid vendor agreement, Customer contact information, Processing outside the home region. Scope is confirmed.",
+    "case": "V-104",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "record-V-104-commercial-2026-12-02",
+    "title": "Cedar Metric \u00b7 Commercial terms record",
+    "text": "Cedar Metric (V-104) Commercial terms passed and signed by the responsible reviewer on 2026-12-02. Owner: Procurement.",
+    "case": "V-104",
+    "start": "2026-12-02",
+    "end": null
+  },
+  {
+    "id": "record-V-104-privacy-2026-12-03",
+    "title": "Cedar Metric \u00b7 Customer data review record",
+    "text": "Cedar Metric (V-104) Customer data review passed and signed by the responsible reviewer on 2026-12-03. Owner: Privacy Office.",
+    "case": "V-104",
+    "start": "2026-12-03",
+    "end": null
+  },
+  {
+    "id": "record-V-104-residency-2026-12-05",
+    "title": "Cedar Metric \u00b7 Processing location review record",
+    "text": "Cedar Metric (V-104) Processing location review passed and signed by the responsible reviewer on 2026-12-05. Owner: Data Governance.",
+    "case": "V-104",
+    "start": "2026-12-05",
+    "end": null
+  },
+  {
+    "id": "brief-V-104",
+    "title": "Cedar Metric vendor overview",
+    "text": "Cedar Metric (V-104) onboarding readiness: commercial purchase and vendor setup overview. Sales calls this onboarding ready. This marketing note is not a signed review or approval.",
+    "case": "V-104",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "handoff-V-104",
+    "title": "Cedar Metric project handoff",
+    "text": "Cedar Metric (V-104) readiness meeting agenda: vendor onboarding, status, approval, checklist, go live and due dates. Business owner asks whether anything blocks this vendor from going live. This is a meeting agenda, not approval evidence.",
+    "case": "V-104",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "intake-V-105",
+    "title": "Mosslight Sync intake",
+    "text": "Mosslight Sync (V-105) proposes Production connector for internal systems. Intake scope: Paid vendor agreement, Production API access. Scope is confirmed.",
+    "case": "V-105",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "record-V-105-commercial-2026-12-02",
+    "title": "Mosslight Sync \u00b7 Commercial terms record",
+    "text": "Mosslight Sync (V-105) Commercial terms passed and signed by the responsible reviewer on 2026-12-02. Owner: Procurement.",
+    "case": "V-105",
+    "start": "2026-12-02",
+    "end": null
+  },
+  {
+    "id": "record-V-105-security-2026-12-03",
+    "title": "Mosslight Sync \u00b7 System access review record",
+    "text": "Mosslight Sync (V-105) System access review passed and signed by the responsible reviewer on 2026-12-03. Owner: Security Assurance. Valid until 2026-12-15 (exclusive).",
+    "case": "V-105",
+    "start": "2026-12-03",
+    "end": "2026-12-15"
+  },
+  {
+    "id": "brief-V-105",
+    "title": "Mosslight Sync vendor overview",
+    "text": "Mosslight Sync (V-105) onboarding readiness: commercial purchase and vendor setup overview. Sales calls this onboarding ready. This marketing note is not a signed review or approval.",
+    "case": "V-105",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "handoff-V-105",
+    "title": "Mosslight Sync project handoff",
+    "text": "Mosslight Sync (V-105) readiness meeting agenda: vendor onboarding, status, approval, checklist, go live and due dates. Business owner asks whether anything blocks this vendor from going live. This is a meeting agenda, not approval evidence.",
+    "case": "V-105",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "intake-V-106",
+    "title": "Juniper Courier intake",
+    "text": "Juniper Courier (V-106) proposes Delivery service; the intake is not yet complete. Intake scope: Paid vendor agreement. Scope is incomplete. Customer data usage and actual integrations have not been confirmed.",
+    "case": "V-106",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "record-V-106-commercial-2026-12-03",
+    "title": "Juniper Courier \u00b7 Commercial terms record",
+    "text": "Juniper Courier (V-106) Commercial terms passed and signed by the responsible reviewer on 2026-12-03. Owner: Procurement.",
+    "case": "V-106",
+    "start": "2026-12-03",
+    "end": null
+  },
+  {
+    "id": "brief-V-106",
+    "title": "Juniper Courier vendor overview",
+    "text": "Juniper Courier (V-106) onboarding readiness: commercial purchase and vendor setup overview. Sales calls this onboarding ready. This marketing note is not a signed review or approval.",
+    "case": "V-106",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "handoff-V-106",
+    "title": "Juniper Courier project handoff",
+    "text": "Juniper Courier (V-106) readiness meeting agenda: vendor onboarding, status, approval, checklist, go live and due dates. Business owner asks whether anything blocks this vendor from going live. This is a meeting agenda, not approval evidence.",
+    "case": "V-106",
+    "start": "2026-12-01",
+    "end": null
+  },
+  {
+    "id": "policy-workflow",
+    "title": "Workflow boundary",
+    "text": "This tool can show evidence ready for final approval only. A person with authority must make the final decision and record it separately.",
+    "case": null,
+    "start": "2026-12-01",
+    "end": null
+  }
+]

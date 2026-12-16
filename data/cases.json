@@ -1,0 +1,32 @@
+{
+  "V-101": {
+    "name": "Brightpath Support",
+    "summary": "Ticket triage pilot",
+    "complete": true
+  },
+  "V-102": {
+    "name": "Paperfern Studio",
+    "summary": "Print design services with no system or customer access",
+    "complete": true
+  },
+  "V-103": {
+    "name": "Northline Relay",
+    "summary": "Primary customer notification routing",
+    "complete": true
+  },
+  "V-104": {
+    "name": "Cedar Metric",
+    "summary": "Customer analytics with processing in another region",
+    "complete": true
+  },
+  "V-105": {
+    "name": "Mosslight Sync",
+    "summary": "Production connector for internal systems",
+    "complete": true
+  },
+  "V-106": {
+    "name": "Juniper Courier",
+    "summary": "Delivery service; the intake is not yet complete",
+    "complete": false
+  }
+}
