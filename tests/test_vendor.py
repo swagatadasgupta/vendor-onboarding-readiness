@@ -1,7 +1,10 @@
 import unittest
 from datetime import date
+import os
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 from app import app
+from assessment_agent import AGENT_INSTRUCTIONS, AssessmentTools, AskAnswer, validate_answer
 from engine import Readiness
 from evaluate import evaluate
 from pinecone_store import PineconeStore
@@ -58,5 +61,42 @@ class ReadinessTest(unittest.TestCase):
         s=PineconeStore(Mock(),self.r.namespace)
         self.assertEqual(s.seed(self.r.ids,self.r.docs,self.r.vectors),37)
         self.assertEqual(s.query(self.r.vectors[0],date(2026,12,16),8),['intake-V-101'])
+
+    def test_agent_tool_sequence_is_date_scoped(self):
+        source='record-V-101-privacy-2026-12-19'
+        after=AssessmentTools(self.r,'V-101',date(2026,12,20))
+        self.assertIn(source,{item['id'] for item in after.get_assessment()['sources']})
+        self.assertIn('passed and signed',after.fetch_source(source)['text'])
+        before=AssessmentTools(self.r,'V-101',date(2026,12,16))
+        self.assertNotIn(source,{item['id'] for item in before.get_assessment()['sources']})
+        with self.assertRaises(ValueError):
+            before.fetch_source(source)
+
+    def test_agent_instructions_focus_missing_evidence(self):
+        for phrase in (
+            'two or three short sentences',
+            'was not found as of the selected date',
+            'Do not expose internal status codes',
+            'recap verified checks unless asked',
+            'only fetched sources that directly support the answer',
+        ):
+            self.assertIn(phrase, AGENT_INSTRUCTIONS)
+
+    def test_agent_tools_are_isolated_and_citations_are_fetched(self):
+        source='record-V-101-privacy-2026-12-19'
+        northline=AssessmentTools(self.r,'V-103',date(2026,12,20))
+        with self.assertRaises(ValueError):
+            northline.fetch_source(source)
+        brightpath=AssessmentTools(self.r,'V-101',date(2026,12,20))
+        self.assertEqual(validate_answer(AskAnswer(answer='record claim',citations=[source]),brightpath).citations,[])
+        brightpath.fetch_source(source)
+        self.assertEqual(validate_answer(AskAnswer(answer='record claim',citations=[source]),brightpath).citations,[source])
+
+    def test_agent_missing_key_does_not_break_readiness(self):
+        client=TestClient(app)
+        with patch.dict(os.environ,{},clear=True):
+            response=client.post('/ask',json={'vendor':'V-101','as_of':'2026-12-20','question':'What happened?'})
+        self.assertEqual(response.status_code,503)
+        self.assertEqual(client.post('/review',json={'vendor':'V-101','as_of':'2026-12-20'}).status_code,200)
 if __name__=='__main__':
     unittest.main()
