@@ -1,13 +1,26 @@
 import unittest
 from datetime import date
 import os
+from types import SimpleNamespace
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 from app import app
-from assessment_agent import AGENT_INSTRUCTIONS, AssessmentTools, AskAnswer, validate_answer
+from assessment_agent import AGENT_INSTRUCTIONS, AssessmentTools, AskAnswer, ask_about_assessment, validate_answer
 from engine import Readiness
 from evaluate import evaluate
 from pinecone_store import PineconeStore
+
+
+class StubAgent:
+    def __init__(self, tools, responses):
+        self.tools = tools
+        self.responses = iter(responses)
+        self.prompts = []
+
+    def run_sync(self, prompt, deps):
+        self.prompts.append(prompt)
+        return SimpleNamespace(output=next(self.responses)(deps))
+
 
 class ReadinessTest(unittest.TestCase):
     @classmethod
@@ -91,6 +104,88 @@ class ReadinessTest(unittest.TestCase):
         self.assertEqual(validate_answer(AskAnswer(answer='record claim',citations=[source]),brightpath).citations,[])
         brightpath.fetch_source(source)
         self.assertEqual(validate_answer(AskAnswer(answer='record claim',citations=[source]),brightpath).citations,[source])
+
+    def test_agent_returns_valid_first_answer_without_correction(self):
+        source='policy-privacy'
+        agents=[]
+
+        def factory(tools):
+            def valid_answer(deps):
+                deps.fetch_source(source)
+                return AskAnswer(answer='Privacy evidence is missing.', citations=[source])
+
+            agent=StubAgent(tools, [valid_answer])
+            agents.append(agent)
+            return agent
+
+        with patch.dict(os.environ, {'OPENAI_API_KEY':'test'}, clear=True):
+            result=ask_about_assessment(
+                self.r, 'V-101', date(2026,12,16), 'What is missing?', agent_factory=factory)
+        self.assertEqual(result['citations'][0]['id'],source)
+        self.assertEqual(len(agents[0].prompts),1)
+
+    def test_agent_corrects_unfetched_citation_once(self):
+        invalid='policy-privacy'
+        agents=[]
+
+        def factory(tools):
+            def first(_):
+                return AskAnswer(answer='Privacy evidence is missing.', citations=[invalid])
+
+            def corrected(deps):
+                return AskAnswer(answer='The signed privacy review is missing as of this date.',
+                                 citations=[deps.fetch_source(invalid)['id']])
+
+            agent=StubAgent(tools, [first, corrected])
+            agents.append(agent)
+            return agent
+
+        with patch.dict(os.environ, {'OPENAI_API_KEY':'test'}, clear=True):
+            result=ask_about_assessment(
+                self.r, 'V-101', date(2026,12,16), 'What is missing?', agent_factory=factory)
+        self.assertEqual(result['citations'][0]['id'],invalid)
+        self.assertEqual(len(agents[0].prompts),2)
+        self.assertIn('Correction required', agents[0].prompts[1])
+
+    def test_agent_failed_correction_keeps_safe_fallback(self):
+        invalid='policy-privacy'
+        agents=[]
+
+        def factory(tools):
+            def invalid_answer(_):
+                return AskAnswer(answer='Unverified claim.', citations=[invalid])
+
+            agent=StubAgent(tools, [invalid_answer, invalid_answer])
+            agents.append(agent)
+            return agent
+
+        with patch.dict(os.environ, {'OPENAI_API_KEY':'test'}, clear=True):
+            result=ask_about_assessment(
+                self.r, 'V-101', date(2026,12,16), 'What is missing?', agent_factory=factory)
+        self.assertEqual(result, {'answer':'I could not verify that answer from the available assessment sources.', 'citations':[]})
+        self.assertEqual(len(agents[0].prompts),2)
+
+    def test_agent_empty_correction_citations_keep_safe_fallback(self):
+        invalid='policy-privacy'
+        agents=[]
+
+        def factory(tools):
+            def first(_):
+                return AskAnswer(answer='Unverified claim.', citations=[invalid])
+
+            def empty_correction(_):
+                return AskAnswer(answer='No citations this time.', citations=[])
+
+            agent=StubAgent(tools, [first, empty_correction])
+            agents.append(agent)
+            return agent
+
+        with patch.dict(os.environ, {'OPENAI_API_KEY':'test'}, clear=True):
+            result=ask_about_assessment(
+                self.r, 'V-101', date(2026,12,16), 'What is missing?', agent_factory=factory)
+        self.assertEqual(result, {'answer':'I could not verify that answer from the available assessment sources.', 'citations':[]})
+        self.assertEqual(len(agents[0].prompts),2)
+        self.assertIn('fetch a supporting source with fetch_source', agents[0].prompts[1])
 
     def test_agent_missing_key_does_not_break_readiness(self):
         client=TestClient(app)

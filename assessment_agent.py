@@ -80,16 +80,24 @@ def validate_answer(answer: AskAnswer, tools: AssessmentTools) -> AskAnswer:
     return AskAnswer(answer=answer.answer, citations=list(dict.fromkeys(answer.citations)))
 
 
-def ask_about_assessment(reader: Any, vendor: str, as_of: date, question: str) -> dict[str, Any]:
-    """Run the optional PydanticAI agent, failing closed when it is unavailable."""
-    if not os.getenv('OPENAI_API_KEY'):
-        raise AgentUnavailable('Ask about this assessment needs OPENAI_API_KEY; readiness checks still work without it.')
-    try:
-        from pydantic_ai import Agent, RunContext
-    except ImportError as exc:
-        raise AgentUnavailable('Install the optional agent dependencies from requirements-agent.txt.') from exc
+def _unfetched_citations(answer: AskAnswer, tools: AssessmentTools) -> list[str]:
+    return list(dict.fromkeys(source for source in answer.citations if source not in tools.fetched))
 
-    tools = AssessmentTools(reader, vendor, as_of, question)
+
+def _correction_prompt(question: str, invalid_citations: list[str]) -> str:
+    invalid = ', '.join(invalid_citations)
+    return (
+        f'Correction required for the original question: {question}\n'
+        f'Your previous response cited {invalid}, but you did not fetch that source during this request. '
+        'Before answering, fetch a supporting source with fetch_source. Answer the original question again. '
+        'Cite only source IDs returned by fetch_source during this request; do not cite or mention an '
+        'unverified source ID.'
+    )
+
+
+def _create_agent(tools: AssessmentTools) -> Any:
+    from pydantic_ai import Agent, RunContext
+
     agent = Agent(_model_name(), deps_type=AssessmentTools, output_type=AskAnswer,
                   system_prompt=AGENT_INSTRUCTIONS)
 
@@ -101,7 +109,25 @@ def ask_about_assessment(reader: Any, vendor: str, as_of: date, question: str) -
     def fetch_source(ctx: RunContext[AssessmentTools], source_id: str) -> dict[str, str]:
         return ctx.deps.fetch_source(source_id)
 
+    return agent
+
+
+def ask_about_assessment(reader: Any, vendor: str, as_of: date, question: str,
+                         agent_factory: Any = None) -> dict[str, Any]:
+    """Run the optional PydanticAI agent, failing closed when it is unavailable."""
+    if not os.getenv('OPENAI_API_KEY'):
+        raise AgentUnavailable('Ask about this assessment needs OPENAI_API_KEY; readiness checks still work without it.')
+    tools = AssessmentTools(reader, vendor, as_of, question)
+    try:
+        agent = (agent_factory or _create_agent)(tools)
+    except ImportError as exc:
+        raise AgentUnavailable('Install the optional agent dependencies from requirements-agent.txt.') from exc
     result = agent.run_sync(question, deps=tools)
+    invalid_citations = _unfetched_citations(result.output, tools)
+    if invalid_citations:
+        result = agent.run_sync(_correction_prompt(question, invalid_citations), deps=tools)
+        if not result.output.citations:
+            return {'answer':'I could not verify that answer from the available assessment sources.', 'citations':[]}
     final = validate_answer(result.output, tools)
     source_by_id = {source['id']: source for source in tools.fetched.values()}
     return {'answer': final.answer, 'citations': [source_by_id[source] for source in final.citations]}
