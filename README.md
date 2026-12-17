@@ -15,37 +15,49 @@ The repository uses synthetic vendor, policy, and review records. The app does n
 
 ## Architecture
 
+The app has two paths: **Check readiness** evaluates the evidence, and
+**Ask about this assessment** explains the result. Final approval happens
+outside the app.
+
 ```mermaid
-flowchart LR
-    UI["Browser UI<br/>Vendor + as-of date"] --> API["FastAPI<br/>POST /review"]
-    UI --> ASK["FastAPI<br/>POST /ask"]
-    API --> E["Python readiness engine"]
-    ASK --> A["assessment_agent.py<br/>PydanticAI · GPT explains"]
-    A --> OA["OpenAI<br/>configurable model"]
-    A --> GET["get_assessment<br/>locked vendor + date"]
-    A --> FETCH["fetch_source<br/>exact cited source ID"]
-    D["JSON corpus<br/>Intake, policies, review records"] --> E
-    E --> V["256-dimensional hashing vectorizer"]
-    V --> S["Vector search<br/>Local in-memory or Pinecone"]
-    S --> R["Date- and vendor-scoped evidence"]
-    G["Local JSON relationship graph<br/>Scope → check → owner → supporting evidence"] --> R
-    R --> C["Deterministic readiness rules<br/>status authority"]
-    C --> O["Status, next action, owners, and citations"]
-    O --> UI
-    E --> GET
-    E --> FETCH
+flowchart TD
+    UI["Browser: select vendor and assessment date"]
+    UI --> REVIEW["Check readiness: POST /review"]
+    UI --> ASK["Ask about this assessment: POST /ask"]
+
+    REVIEW --> ENGINE["Readiness engine: find evidence and apply rules"]
+    RECORDS["Vendor records: intake, policies, signed reviews"] --> ENGINE
+    SEARCH["Vector search: local by default, Pinecone optional"] --> ENGINE
+    LINKS["Policy and review links: scope, checks, owners"] --> ENGINE
+    ENGINE --> RESULT["Readiness status, next action, and citations"]
+
+    ASK --> AGENT["Read-only assistant: PydanticAI + OpenAI"]
+    AGENT -.->|Requests evidence for the selected vendor and date| ENGINE
+    AGENT --> ANSWER["Plain-language answer with source links"]
 ```
+
+Vector search finds relevant records. The relationship graph connects
+the vendor's scope to the required checks, their owners, and the
+applicable review records. The engine uses the selected date and
+explicit rules to determine readiness: a relevant search result
+isn't proof of a current signed review.
+
+The optional assistant uses the same engine. It can fetch only sources
+from that vendor's assessment for the selected date. It explains
+the evidence but cannot change the readiness status or approve a vendor.
+
+**Implementation notes:** FastAPI serves both endpoints. Search uses
+256-dimensional hashing vectors. The relationship graph is stored in
+local JSON, not in Pinecone.
 
 | Component | Role |
 | --- | --- |
 | `web/index.html` | Vanilla HTML, CSS, and JavaScript for readiness results plus the optional **Ask about this assessment** panel. |
 | `app.py` | FastAPI routes for the UI, vendor list, `POST /review`, and optional `POST /ask`. |
-| `engine.py` and `data/` | Load the corpus, follow graph relationships, apply as-of dates, and determine readiness status, checks, owners, and citations. |
-| `assessment_agent.py` | Optional PydanticAI agent; `get_assessment` reads the existing assessment for the locked vendor/date, and `fetch_source` returns an exact cited source from that assessment for GPT to explain. |
+| `engine.py` and `data/` | Load vendor records and policies, follow graph relationships, apply as-of dates, and determine readiness status, checks, owners, and citations. |
+| `assessment_agent.py` | Optional PydanticAI agent; `get_assessment` runs the readiness engine for the selected vendor and date, and `fetch_source` returns a source from that assessment by ID for GPT to explain. |
 | `pinecone_store.py` and `setup_pinecone.py` | Optional Pinecone adapter and index-seeding utility. Local search is the default. |
 | `evaluate.py` and `tests/` | Run the retrieval comparison and verify application behavior. |
-
-Vector search retrieves relevant text. Graph traversal connects the vendor's scope to required checks, owners, and dated records. The readiness engine and deterministic rules remain authoritative for status; GPT only explains the returned assessment through the two read-only tools. The same deterministic rules evaluate both retrieval paths, so a relevant document cannot count as a sign-off just because it ranked highly. This version uses hashing vectors rather than learned embeddings; the default readiness workflow does not require an LLM or a separate graph database.
 
 ## Run locally
 
@@ -63,7 +75,7 @@ Optional Pinecone mode uses a separate dense index configured for 256 dimensions
 
 ## Optional assessment Q&A
 
-After a readiness result is displayed, **Ask about this assessment** can explain that locked vendor/date assessment. It is a read-only PydanticAI agent with two tools: retrieve the compact GraphRAG assessment, then fetch an exact source from that assessment by ID. It cannot change readiness status, approve a vendor, or use a source from another vendor/date. Claims about source contents are shown only when the agent fetched and the server validated that source.
+After a readiness result is displayed, **Ask about this assessment** can explain that locked vendor/date assessment. It is a read-only PydanticAI agent with two tools: retrieve the compact GraphRAG assessment, then fetch an exact source from that assessment by ID. It cannot change readiness status, approve a vendor, or use a source from another vendor/date. The server checks that every returned citation was fetched during that request.
 
 For a live Q&A smoke test, install the optional dependencies and enter the OpenAI key without echoing it. The temporary SecureString and pointer variables are removed before Uvicorn starts; the key remains only in this PowerShell session for the server process:
 
